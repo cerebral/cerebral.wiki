@@ -52,7 +52,9 @@ This error is thrown when an action calls an output path without any arguments
 function checkStaffList (input, store, output) {
    const list = store.get('staffList');
    if (list.isFetching) return output.fetching();
-   if (list.lastUpdated) return output.fresh();
+   if (list.lastUpdated < (Date.now() - 10*60*1000)) {
+      return output.fresh();
+   }
    store.set('staffList.isFetching', true);
    output.stale();
 }
@@ -70,8 +72,9 @@ checkStaffList.outputs = {
 function checkStaffList (input, store, output) {
    const list = store.get('staffList');
    if (list.isFetching) return output.fetching({/* empty object */});
-   if (list.lastUpdated) return output.fresh({/* empty object */});
-
+   if (list.lastUpdated < (Date.now() - 10*60*1000)) {
+      return output.fresh({/* empty object */});
+   }
    store.set('staffList.isFetching', true);
    output.stale({/* empty object */});
 }
