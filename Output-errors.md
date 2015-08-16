@@ -5,39 +5,39 @@ This error is caused when cerebral runs into an object where a function is expec
 
 ### Example
 ```javascript
-   // In the examples below fetchStaffList is an async action 
-   // Both of the signal declarations below will cause this error
+// In the examples below fetchStaffList is an async action 
+// Both of the signal declarations below will cause this error
 
-   cerebral.signal('staffListRequested', fetchStaffList, { success: [saveStaffToCache] })
+cerebral.signal('staffListRequested', fetchStaffList, { success: [saveStaffToCache] })
 
-   cerebral.signal('staffListRouted', ...[
-      checkStaffList, {
-         stale: [fetchStaffList, { success: [saveStaffToCache] }],
-         fresh: [],
-         fetching: []
-      }
-   ]);
+cerebral.signal('staffListRouted', ...[
+   checkStaffList, {
+      stale: [fetchStaffList, { success: [saveStaffToCache] }],
+      fresh: [],
+      fetching: []
+   }
+]);
 ```
 ### Fix
 
 ```javascript
-   // Wrap async actions in an array
+// Wrap async actions in an array
 
-   //                                    |-------------------------------------------------|
-   // Top level async actions            v                                                 v
-   cerebral.signal('staffListRequested', [ fetchStaffList, { success: [saveStaffToCache] } ])
+//                                    |-------------------------------------------------|
+// Top level async actions            v                                                 v
+cerebral.signal('staffListRequested', [ fetchStaffList, { success: [saveStaffToCache] } ])
 
-   cerebral.signal('staffListRouted', ...[
-      checkStaffList, {
-         
-         // Nested async actions
-         //       |-----------------------------------------------|
-         //       v                                               v
-         stale: [ [fetchStaffList, { success: [saveStaffToCache] }] ],
-         fresh: [],
-         fetching: []
-      }
-   ]);
+cerebral.signal('staffListRouted', ...[
+   checkStaffList, {
+      
+      // Nested async actions
+      //       |-----------------------------------------------|
+      //       v                                               v
+      stale: [ [fetchStaffList, { success: [saveStaffToCache] }] ],
+      fresh: [],
+      fetching: []
+   }
+]);
 ```
 
 # Output path was called without arguments
