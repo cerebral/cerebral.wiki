@@ -2,7 +2,7 @@ In this article, I will describe two different ways to handle modal dialogs with
 
 The most common pattern that I have encountered that fulfills these requirements is generally through the use of a service.
 
-> Note: this tutorial will be using mithril for its view layer along with msx (equivalent to jsx for React) for describing component templates. 
+> Note: this tutorial will be using mithril for its views along with msx (equivalent to jsx for React) for describing component templates. The concepts can be applied to any other view system
 
 # Method 1: a dialog service
 
