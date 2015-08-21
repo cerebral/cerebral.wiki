@@ -9,8 +9,10 @@ The most common pattern that I have encountered that fulfills these requirements
 ```javascript
 // modal.js
 
-// This stack will take care of all open modals
-const stack = [];
+// Using an ES6 set as it makes adding and
+// removing easier. An array can also be used but
+// modal component will have to ensure it is unique
+const stack = new Set();
 
 class Modal {
    constructor (body, props = {}) {
@@ -25,7 +27,7 @@ class Modal {
 
    open () {
       // Add a the modal to the stack for rendering
-      stack.push(this);
+      stack.add(this);
 
       // This promise will be resolved when the
       // modal.close() is called and rejected when
@@ -36,12 +38,12 @@ class Modal {
    }
 
    close ( value ) {
-      stack.pop(this);
+      stack.delete(this);
       this.deferred.resolve( value );
    }
 
    dismiss ( reason ) {
-      stack.pop(this);
+      stack.delete(this);
       this.deferred.reject( reason );
    }
 
@@ -157,9 +159,6 @@ For the most part the above approach is fairly sane. The concerns of each compon
 ```javascript
 // modal-component.js
 
-// Stack is now an ES6 set as it makes adding and
-// removing easier. An array can still be used but
-// modal component will have to ensure it is unique
 const stack = new Set();
 
 const Modal = {
