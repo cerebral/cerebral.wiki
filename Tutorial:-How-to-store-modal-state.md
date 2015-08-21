@@ -146,7 +146,7 @@ module.exports = UserProfile;
 
 For the most part the above approach is fairly sane. The concerns of each component are reasonably separated. Except for some minor implementation details being left out for the sake of clarity, the above code will work just fine. However, it can be made better with some small changes but, first let's discuss the problems.
 
-1. The `User` component tells the modal service when to open the modal and the `UserProfile` component uses the modal instance provided to it, to close and dismiss the modal. This form of code is called **imperative**, meaning the components are triggering the required behaviour in each other, so to some degree the components have to be aware of each other and know each other's api. For example, there is a `if (props.modal) props.modal.close();` in `UserProfile` requires that the modal instance have a close method.
+1. The `User` component tells the modal service when to open the modal and the `UserProfile` component uses the modal instance provided to it, to close and dismiss the modal. This form of code is called **imperative**, meaning the components are triggering the required behaviour in each other, so to some degree the components have to be aware of each other and know each other's api. For example, the statement `if (props.modal) props.modal.close();` in `UserProfile` depends on the modal instance being provided.
 
 2. The state of whether a modal is open or closed needs to be store and manipulated from multiple places. The modal service needs to maintain it in the stack, `User` components holds onto it with a promise and `UserProfile` checks for it in the `if (props.modal)` statements
 
